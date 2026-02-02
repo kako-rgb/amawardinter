@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Amaward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand">Amaward Student</div>
+        <div class="nav-links">
+            <a href="#store" class="active">Store</a>
+            <a href="#orders">My Orders</a>
+            <a href="#academics">Academics</a>
+        </div>
+        <div class="flex">
+            <div id="balanceDisplay" class="badge badge-success" style="font-size: 1rem;">Bal: KES 0</div>
+            <div
+                style="width: 40px; height: 40px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                JD</div>
+            <a href="index.html" class="btn btn-secondary" style="padding: 0.5rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+
+        <!-- Header Info -->
+        <div class="glass-panel"
+            style="padding: 2rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2>Welcome, John Doe</h2>
+                <p style="color: var(--text-muted);">Registration No: <span
+                        style="color: var(--text-main); font-weight: bold;">SCH-2024-001</span></p>
+                <p style="color: var(--text-muted);">School: Nairobi Academy | Class: 8 East</p>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Revision papers downloading...')">Download Revision
+                Papers</button>
+        </div>
+
+        <!-- Store Section -->
+        <!-- Store Section - Removed duplicated inner grid -->
+
+
+        <!-- Orders Section -->
+        <section id="orders" class="mb-4 glass-panel" style="padding: 1.5rem;">
+            <h3>Recent Orders & Tracking</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 1rem;">Order ID</th>
+                        <th style="padding: 1rem;">Date</th>
+                        <th style="padding: 1rem;">Items</th>
+                        <th style="padding: 1rem;">Status</th>
+                        <th style="padding: 1rem;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTable">
+                    <!-- Orders injected by JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Academics Section -->
+        <section id="academics" class="grid grid-2">
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h3>Performance Overview</h3>
+                <div
+                    style="margin-top: 1rem; height: 200px; display: flex; align-items: flex-end; justify-content: space-around; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+                    <!-- Simple CSS Bar Chart -->
+                    <div style="text-align: center;">
+                        <div
+                            style="height: 150px; width: 40px; background: var(--secondary-color); margin: 0 auto; border-radius: 5px;">
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Math</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div
+                            style="height: 120px; width: 40px; background: var(--accent-color); margin: 0 auto; border-radius: 5px;">
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Eng</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div
+                            style="height: 170px; width: 40px; background: var(--success-color); margin: 0 auto; border-radius: 5px;">
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Sci</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h3>Exam Results</h3>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li
+                        style="padding: 0.5rem 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between;">
+                        <span>Mathematics</span> <span class="badge badge-success">A (85%)</span>
+                    </li>
+                    <li
+                        style="padding: 0.5rem 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between;">
+                        <span>English</span> <span class="badge badge-warning">B+ (78%)</span>
+                    </li>
+                    <li
+                        style="padding: 0.5rem 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between;">
+                        <span>Science</span> <span class="badge badge-success">A (92%)</span>
+                    </li>
+                </ul>
+                <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;">Download Report Card</button>
+            </div>
+        </section>
+
+        <!-- Store Section - Full Width but inside Container -->
+        <section id="global-store" class="shop-section" style="width: 100%; display: block; margin-top: 2rem;">
+            <!-- Injected -->
+        </section>
+
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        // Load Balance
+        const balance = localStorage.getItem('balance');
+        document.getElementById('balanceDisplay').innerText = `Bal: KES ${balance}`;
+
+        // Load Products
+        // Initial Render of Store
+        renderGlobalStore('global-store');
+
+
+
+
+        // Load Orders (Mock from file + one dynamic check)
+        const orderTable = document.getElementById('ordersTable');
+        const mockOrders = STUDENTS['student1'].orders;
+        mockOrders.forEach(o => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="padding: 1rem; color: var(--text-muted);">${o.id}</td>
+                <td style="padding: 1rem;">${o.date}</td>
+                <td style="padding: 1rem;">${o.items.join(', ')}</td>
+                <td style="padding: 1rem;"><span class="badge badge-${o.status === 'Delivered' ? 'success' : 'warning'}">${o.status}</span></td>
+                <td style="padding: 1rem;">KES ${o.total}</td>
+            `;
+            orderTable.appendChild(tr);
+        });
+
+        function buyItem(id, price, name) {
+            let currentBal = parseInt(localStorage.getItem('balance'));
+            if (currentBal >= price) {
+                if (confirm(`Purchase ${name} for KES ${price}?`)) {
+                    currentBal -= price;
+                    localStorage.setItem('balance', currentBal);
+                    document.getElementById('balanceDisplay').innerText = `Bal: KES ${currentBal}`;
+                    alert('Purchase successful! Item will be delivered to school collection point.');
+                    // Add mock logic to admin cash back later
+                }
+            } else {
+                alert('Insufficient funds! Please ask parent to top-up.');
+            }
+        }
+    </script>
+</body>
+
+</html>

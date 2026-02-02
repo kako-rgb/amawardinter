@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Admin | Amaward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand"
+            style="background: linear-gradient(to right, #EF4444, #F59E0B); -webkit-background-clip: text;">Amaward
+            Super Admin</div>
+        <div class="nav-links">
+            <a href="#" class="active">Overview</a>
+            <a href="#">Vendors</a>
+            <a href="#">Financials</a>
+            <a href="#users">Users</a>
+        </div>
+        <div>
+            <span style="margin-right: 1rem;">Administrator</span>
+            <a href="index.html" class="btn btn-secondary" style="padding: 0.5rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+
+        <!-- Stats Row -->
+        <div class="grid grid-3 mb-4">
+            <div class="glass-panel text-center" style="padding: 1.5rem;">
+                <p style="color: var(--text-muted);">Total Sales (Gross)</p>
+                <h2 style="color: var(--primary-color);">KES 450,000</h2>
+            </div>
+            <div class="glass-panel text-center" style="padding: 1.5rem;">
+                <p style="color: var(--text-muted);">VAT 16% (KRA)</p>
+                <h2 style="color: var(--danger-color);">KES 72,000</h2>
+            </div>
+            <div class="glass-panel text-center" style="padding: 1.5rem;">
+                <p style="color: var(--text-muted);">System Cashback (3%)</p>
+                <h2 style="color: var(--success-color);">KES 13,500</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-2 mb-4">
+            <!-- Quick Vendor Mgmt -->
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h3>Pending Vendor Approvals</h3>
+                <div id="pendingVendors">
+                    <!-- Injected -->
+                </div>
+            </div>
+
+            <!-- Cashback Tracking -->
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h3>Cashback Incentives</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Tracking automated cashback
+                    distribution on sales.</p>
+
+                <div class="flex justify-between" style="margin-bottom: 0.5rem;">
+                    <span>Student Purchases (3% Back)</span>
+                    <strong>KES 5,400</strong>
+                </div>
+                <div class="flex justify-between">
+                    <span>School Purchases (2% Back)</span>
+                    <strong>KES 8,100</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Accounts -->
+        <div class="glass-panel" style="padding: 1.5rem;" id="users">
+            <h3>User Accounts (System Wide)</h3>
+
+            <div class="flex"
+                style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                <button class="btn btn-primary" onclick="renderUsers('students')">Students</button>
+                <button class="btn btn-secondary" onclick="renderUsers('parents')">Parents</button>
+                <button class="btn btn-secondary" onclick="renderUsers('vendors')">Vendors</button>
+            </div>
+
+            <div id="userGrid" class="grid grid-3">
+                <!-- Injected -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        // Data Loading
+        const students = JSON.parse(localStorage.getItem('admin_students') || '[]');
+        const parents = JSON.parse(localStorage.getItem('admin_parents') || '[]');
+        const vendors = JSON.parse(localStorage.getItem('admin_vendors') || '[]');
+
+        function renderUsers(type) {
+            const grid = document.getElementById('userGrid');
+            grid.innerHTML = '';
+
+            // reset buttons
+            const buttons = document.querySelectorAll('#users button');
+            buttons.forEach(b => {
+                b.classList.remove('btn-primary');
+                b.classList.add('btn-secondary');
+            });
+            event.target.classList.remove('btn-secondary');
+            event.target.classList.add('btn-primary');
+
+            let data = [];
+            if (type === 'students') data = students;
+            if (type === 'parents') data = parents;
+            if (type === 'vendors') data = vendors;
+
+            data.forEach(u => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel';
+                card.style.padding = '1rem';
+                card.style.background = 'rgba(0,0,0,0.2)';
+
+                let details = '';
+                if (type === 'students') details = `<p class="mb-4">School: ${u.school}</p>`;
+                if (type === 'parents') details = `<p class="mb-4">Children: ${u.children.length}</p>`;
+                if (type === 'vendors') details = `<p class="mb-4">Type: ${u.type}</p>`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between mb-4">
+                        <h4>${u.name}</h4>
+                        <span class="badge badge-${u.status === 'Active' ? 'success' : 'warning'}">${u.status}</span>
+                    </div>
+                    ${details}
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">ID: ${u.id}</p>
+                    <div class="flex">
+                        <button class="btn btn-secondary" style="font-size: 0.75rem;">Reset Pass</button>
+                        <button class="btn btn-danger" style="font-size: 0.75rem;" onclick="toggleStatus('${type}', '${u.id}')">${u.status === 'Active' ? 'Suspend' : 'Activate'}</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initial Render
+        renderUsers('students');
+
+        // Pending Vendors
+        const pendingContainer = document.getElementById('pendingVendors');
+        const pending = vendors.filter(v => v.status === 'Pending');
+        if (pending.length === 0) {
+            pendingContainer.innerHTML = '<p style="color: var(--text-muted);">No pending approvals.</p>';
+        } else {
+            pending.forEach(v => {
+                const div = document.createElement('div');
+                div.style.borderBottom = '1px solid var(--glass-border)';
+                div.style.padding = '0.5rem 0';
+                div.className = 'flex justify-between';
+                div.innerHTML = `
+                    <span>${v.name} (${v.type})</span>
+                    <button class="btn btn-primary" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;" onclick="approveVendor('${v.id}')">Approve</button>
+                `;
+                pendingContainer.appendChild(div);
+            });
+        }
+
+        function toggleStatus(type, id) {
+            // Mock Toggle
+            alert(`Changing status for ${id}... (Mock)`);
+        }
+
+        function approveVendor(id) {
+            alert(`Approving Vendor ${id}... (Mock)`);
+        }
+    </script>
+</body>
+
+</html>

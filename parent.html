@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal | Amaward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .notification-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            transition: background 0.3s;
+        }
+
+        .notification-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand">Amaward Parent</div>
+        <div class="nav-links">
+            <a href="#" onclick="showSection('overview')">Overview</a>
+            <a href="#" onclick="showSection('chama')">Chama Group</a>
+            <a href="#" onclick="showSection('financials')">Financials</a>
+        </div>
+        <div class="flex">
+            <div
+                style="width: 40px; height: 40px; background: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                P</div>
+            <a href="index.html" class="btn btn-secondary" style="padding: 0.5rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+
+        <!-- Overview Section -->
+        <div id="overview" class="section-view">
+            <h2 class="mb-4">Dashboard</h2>
+
+            <div class="grid grid-2 mb-4">
+                <!-- Child Selector Card -->
+                <div class="glass-panel" style="padding: 1.5rem;">
+                    <h3>My Children</h3>
+                    <select id="studentSelector" style="margin-top: 1rem;">
+                        <option value="student1">John Doe - Nairobi Academy</option>
+                        <option value="student2">Jane Doe - Mombasa Primary (Demo)</option>
+                    </select>
+                    <div class="flex justify-between"
+                        style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--glass-border);">
+                        <div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Account Balance</p>
+                            <h2 style="color: var(--success-color);">KES <span id="childBalance">2500</span></h2>
+                        </div>
+                        <button class="btn btn-primary" onclick="openTopUpModal()">Top Up</button>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="glass-panel" style="padding: 1.5rem; max-height: 300px; overflow-y: auto;">
+                    <h3>Notifications</h3>
+                    <div id="notifList">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel mb-4" style="padding: 1.5rem;">
+                <h3>Academic Progress (John Doe)</h3>
+                <p style="margin-top: 0.5rem; color: var(--text-muted);">Check detailed reports and exam results.</p>
+                <div class="flex" style="margin-top: 1rem;">
+                    <button class="btn btn-secondary">View Report Card</button>
+                    <button class="btn btn-secondary">Contact Class Teacher</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chama Section -->
+        <div id="chama" class="section-view hidden">
+            <div class="flex justify-between mb-4">
+                <h2>Chama Group (Parents)</h2>
+                <button class="btn btn-primary" onclick="createChama()">+ Create New Chama</button>
+            </div>
+
+            <div class="glass-panel" style="padding: 2rem; text-align: center;" id="noChamaState">
+                <h3 style="color: var(--text-muted);">You are not in a Chama yet.</h3>
+                <p class="mb-4">Join forces with other parents to get bulk discounts (Min 10 members).</p>
+                <div class="grid grid-3">
+                    <div class="glass-panel" style="padding: 1rem;">
+                        <h4>Benefits</h4>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Get up to 15% off on stationery bulk orders.
+                        </p>
+                    </div>
+                    <div class="glass-panel" style="padding: 1rem;">
+                        <h4>Delivery</h4>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Single collection point delivery for
+                            efficiency.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Chama Dashboard (Hidden by default) -->
+            <div id="activeChama" class="hidden">
+                <div class="glass-panel mb-4"
+                    style="padding: 1.5rem; background: linear-gradient(to right, rgba(79, 70, 229, 0.2), rgba(236, 72, 153, 0.2));">
+                    <div class="flex justify-between">
+                        <div>
+                            <h3>Super Parents Group</h3>
+                            <p>Members: 12/20</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="alert('Invite link copied!')">Invite Parent</button>
+                    </div>
+                </div>
+
+                <h3>Bulk Buy Deals</h3>
+                <div class="grid grid-3 mt-4">
+                    <div class="glass-panel" style="padding: 1rem;">
+                        <h4>Class 8 Revision Bundle</h4>
+                        <p class="mb-4" style="color: var(--text-muted);">Includes 5 subjects past papers.</p>
+                        <div class="flex justify-between">
+                            <span style="text-decoration: line-through; color: var(--text-muted);">KES 2500</span>
+                            <span style="font-weight: bold; color: var(--secondary-color);">KES 2000</span>
+                        </div>
+                        <button class="btn btn-primary mt-4" style="width: 100%;">Order in Bulk</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financials Section -->
+        <div id="financials" class="section-view hidden">
+            <h2>Financial History</h2>
+            <div class="glass-panel mt-4" style="padding: 1rem;">
+                <p>Transaction history showing top-ups and school fee payments.</p>
+                <!-- Table placeholder -->
+                <table style="width: 100%; margin-top: 1rem; color: var(--text-muted);">
+                    <tr>
+                        <td>2024-03-01</td>
+                        <td>Top Up</td>
+                        <td>+ KES 5000</td>
+                    </tr>
+                    <tr>
+                        <td>2024-02-15</td>
+                        <td>School Fees Term 1</td>
+                        <td>- KES 45000</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Public Store Section -->
+        <section id="global-store" class="shop-section">
+            <!-- Injected -->
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        // Init
+        document.getElementById('childBalance').innerText = localStorage.getItem('balance');
+
+        // Render Store
+        renderGlobalStore('global-store');
+
+        function showSection(id) {
+            document.querySelectorAll('.section-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // Load Notifications
+        const notifList = document.getElementById('notifList');
+        const notifs = JSON.parse(localStorage.getItem('notifications'));
+        notifs.forEach(n => {
+            const div = document.createElement('div');
+            div.className = 'notification-item';
+            div.innerHTML = `
+                <div class="flex justify-between" style="margin-bottom: 0.25rem;">
+                    <span class="badge badge-${n.type === 'emergency' ? 'warning' : 'success'}">${n.type.toUpperCase()}</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">${n.date}</span>
+                </div>
+                <h4 style="font-size: 1rem; margin-bottom: 0;">${n.title}</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">${n.message}</p>
+            `;
+            notifList.appendChild(div);
+        });
+
+        // Chama Logic
+        function createChama() {
+            const name = prompt("Enter new Chama Group Name:");
+            if (name) {
+                document.getElementById('noChamaState').classList.add('hidden');
+                document.getElementById('activeChama').classList.remove('hidden');
+                document.querySelector('#activeChama h3').innerText = name;
+                alert(`Chama '${name}' created successfully! You can now invite other parents.`);
+            }
+        }
+
+        // Top Up Logic
+        function openTopUpModal() {
+            const amount = prompt("Enter amount to Top Up (KES):");
+            if (amount) {
+                // Payment Stubs
+                initiatePayment('mpesa', amount, 'TOPUP-001').then(() => {
+                    const newBal = parseInt(localStorage.getItem('balance')) + parseInt(amount);
+                    localStorage.setItem('balance', newBal);
+                    document.getElementById('childBalance').innerText = newBal;
+                    alert("Account updated!");
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

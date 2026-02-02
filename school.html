@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Admin | Amaward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand">Amaward School</div>
+        <div class="nav-links">
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Students</a>
+            <a href="#">Orders</a>
+            <a href="#">Timetable</a>
+        </div>
+        <div>
+            <span style="margin-right: 1rem;">Nairobi Academy</span>
+            <a href="index.html" class="btn btn-secondary" style="padding: 0.5rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <h2 class="mb-4">School Administration</h2>
+
+        <div class="grid grid-2 mb-4">
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h3>Quick Actions</h3>
+                <div class="grid grid-2 mt-4">
+                    <button class="btn btn-primary" onclick="alert('Student Registration Form Opened')">Register
+                        Student</button>
+                    <button class="btn btn-secondary" onclick="sendBroadcast()">Send Notification</button>
+                    <button class="btn btn-secondary" onclick="alert('Update Calendar Modal')">Update Calendar</button>
+                    <button class="btn btn-secondary" onclick="alert('Set Collection Points')">Collection Logic</button>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <div class="flex justify-between items-center mb-4">
+                    <h3>Incoming Orders (Approvals)</h3>
+                    <button class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;"
+                        onclick="approveAllOrders()">Approve All</button>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Review student purchases designated for school
+                    delivery.</p>
+                <div id="approvalsList">
+
+
+                    <div
+                        style="border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <div class="flex justify-between">
+                            <div>
+                                <strong>John Doe (Class 8)</strong>
+                                <p style="font-size: 0.8rem;">Order #ORD-003 - KES 450</p>
+                            </div>
+                            <button class="btn btn-primary" style="font-size: 0.75rem;">Approve</button>
+                        </div>
+                    </div>
+                    <div
+                        style="border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <div class="flex justify-between">
+                            <div>
+                                <strong>Jane Smith (Class 4)</strong>
+                                <p style="font-size: 0.8rem;">Order #ORD-004 - KES 2200</p>
+                            </div>
+                            <button class="btn btn-primary" style="font-size: 0.75rem;">Approve</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h3>Class Performance Overview</h3>
+                <p>Mock Chart of Class Average Performance</p>
+                <div style="height: 20px; background: #333; margin-top: 1rem; border-radius: 10px; overflow: hidden;">
+                    <div
+                        style="width: 75%; height: 100%; background: linear-gradient(to right, var(--primary-color), var(--secondary-color));">
+                    </div>
+                </div>
+                <p style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">Average Score: 75%</p>
+            </div>
+
+        </div>
+        <!-- End of previous grid or panels -->
+
+        <!-- Public Store Section (Full Width) -->
+        <section id="global-store" class="shop-section" style="width: 100%; grid-column: 1 / -1; display: block;">
+            <!-- Injected -->
+        </section>
+    </div>
+
+    <script src="js/data.js"></script> <!-- Need data for store -->
+    <script src="js/store.js"></script>
+
+    <script>
+        function sendBroadcast() {
+            if (msg) {
+                alert("Notification dispatched to 450 parents.");
+            }
+        }
+
+        // Render Store
+        if (typeof renderGlobalStore === 'function') {
+            renderGlobalStore('global-store');
+        }
+
+        function approveAllOrders() {
+            const list = document.getElementById('approvalsList');
+            if (list.children.length === 0 || list.innerHTML.includes('No pending')) {
+                alert("No pending orders to approve.");
+                return;
+            }
+
+            // Mock Processing
+            if (confirm("Are you sure you want to approve all pending orders?")) {
+                list.innerHTML = '<p class="text-center" style="color: var(--success-color); padding: 1rem;">All orders approved successfully!</p>';
+                // In a real app, update DB here
+            }
+        }
+    </script>
+</body>
+
+</html>

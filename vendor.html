@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Portal | Amaward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand">Amaward Vendor</div>
+        <div class="nav-links">
+            <a href="#" class="active">Products</a>
+            <a href="#">Orders</a>
+            <a href="#">Payments</a>
+        </div>
+        <div>
+            <span style="margin-right: 1rem;">Text Book Centre (Demo)</span>
+            <a href="index.html" class="btn btn-secondary" style="padding: 0.5rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <div class="flex justify-between mb-4">
+            <h2>Product Management</h2>
+            <button class="btn btn-primary" onclick="addNewProduct()">+ Upload New Product</button>
+        </div>
+
+        <div class="glass-panel mb-4" style="padding: 1.5rem;">
+            <h3>Your Products</h3>
+            <table style="width: 100%; margin-top: 1rem; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 0.5rem;">ID</th>
+                        <th style="padding: 0.5rem;">Image</th>
+                        <th style="padding: 0.5rem;">Name</th>
+                        <th style="padding: 0.5rem;">Price</th>
+                        <th style="padding: 0.5rem;">Category</th>
+                        <th style="padding: 0.5rem;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="vendorProductTable">
+                    <!-- Injected via JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem;">
+            <h3>Recent Orders</h3>
+            <div class="grid grid-3 mt-4">
+                <div class="glass-panel" style="padding: 1rem; background: rgba(0,0,0,0.2);">
+                    <h4>Order #ORD-553</h4>
+                    <p style="font-size: 0.9rem;">20x Math Sets</p>
+                    <div class="flex justify-between mt-4">
+                        <span class="badge badge-warning">Processing</span>
+                        <button class="btn btn-secondary" style="font-size: 0.75rem;"
+                            onclick="alert('Status updated to Shipped')">Mark Shipped</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Public Store Section (Vendor View) -->
+        <section id="global-store" class="shop-section">
+            <!-- Injected -->
+        </section>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        const products = JSON.parse(localStorage.getItem('products'));
+        const tbody = document.getElementById('vendorProductTable');
+
+        function render() {
+            tbody.innerHTML = '';
+            products.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="padding: 0.5rem;">${p.id}</td>
+                    <td style="padding: 0.5rem;"><img src="${p.images ? p.images[0] : ''}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
+                    <td style="padding: 0.5rem;">${p.name}</td>
+                    <td style="padding: 0.5rem;">
+                        KES <span id="price-${p.id}">${p.price}</span>
+                        <button class="btn btn-secondary" style="padding: 0.1rem 0.5rem; font-size: 0.7rem; margin-left: 0.5rem;" onclick="editPrice(${p.id})">Edit</button>
+                    </td>
+                    <td style="padding: 0.5rem;">${p.category}</td>
+                    <td style="padding: 0.5rem;"><button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="alert('Delete feature disabled for demo')">Delete</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        render();
+        renderGlobalStore('global-store');
+
+        function addNewProduct() {
+            const name = prompt("Product Name:");
+            const price = prompt("Price (KES):");
+            if (name && price) {
+                const newProd = {
+                    id: products.length + 1,
+                    name: name,
+                    price: parseInt(price),
+                    category: "General",
+                    images: ["https://via.placeholder.com/300?text=New+Item", "https://via.placeholder.com/300?text=Side", "https://via.placeholder.com/300?text=Back", "https://via.placeholder.com/300?text=Detail"]
+                };
+                products.push(newProd);
+                localStorage.setItem('products', JSON.stringify(products));
+                render();
+                renderGlobalStore('global-store');
+                alert('Product uploaded successfully!');
+            }
+        }
+
+        function editPrice(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            const newPrice = prompt(`Enter new price for ${prod.name}:`, prod.price);
+            if (newPrice && !isNaN(newPrice)) {
+                prod.price = parseInt(newPrice);
+                localStorage.setItem('products', JSON.stringify(products));
+                render(); // Re-render table
+                renderGlobalStore('global-store'); // Re-render shop
+                alert('Price updated!');
+            }
+        }
+    </script>
+</body>
+
+</html>

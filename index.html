@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amaward International - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+        .login-card {
+            max-width: 450px;
+            margin: 2rem auto;
+            padding: 2rem;
+            text-align: left;
+        }
+        .role-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+        .role-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .role-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        .role-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-content animate-fade-in">
+            <h1>Amaward International</h1>
+            <p style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem;">
+                The Next Generation School Management & E-Commerce Ecosystem
+            </p>
+
+            <div class="glass-panel login-card">
+                <h3 style="margin-bottom: 1.5rem;">Sign In</h3>
+                
+                <div class="role-tabs" id="roleTabs">
+                    <div class="role-tab active" data-target="student">Student</div>
+                    <div class="role-tab" data-target="parent">Parent</div>
+                    <div class="role-tab" data-target="school">School</div>
+                    <div class="role-tab" data-target="vendor">Vendor</div>
+                    <div class="role-tab" data-target="admin">Admin</div>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username / ID</label>
+                        <input type="text" id="username" placeholder="Enter your ID (Optional for Demo)">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Access Portal</button>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                        Demo Mode: Leave blank and click Access
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const roleTabs = document.querySelectorAll('.role-tab');
+        let currentRole = 'student';
+
+        roleTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update UI
+                roleTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Set Data
+                currentRole = tab.getAttribute('data-target');
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real app, validation happens here.
+            // As requested, blank input is allowed.
+            
+            // Redirect based on role
+            let targetPage = 'index.html';
+            switch(currentRole) {
+                case 'student': targetPage = 'student.html'; break;
+                case 'parent': targetPage = 'parent.html'; break; // Includes Chama
+                case 'school': targetPage = 'school.html'; break;
+                case 'vendor': targetPage = 'vendor.html'; break;
+                case 'admin': targetPage = 'admin.html'; break;
+            }
+            
+            window.location.href = targetPage;
+        });
+    </script>
+</body>
+</html>
